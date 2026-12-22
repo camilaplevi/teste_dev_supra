@@ -2,6 +2,10 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
 
+  runtimeConfig: {
+    qrApiBaseUrl: 'https://api.qrserver.com/v1/create-qr-code/',
+  },
+
   devtools: { enabled: true },
 
   modules: [
