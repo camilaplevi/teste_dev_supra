@@ -7,7 +7,6 @@
 dist
 .nuxt/
 .node_modules/
-bun.lock 
 
 
 # Node dependencies
