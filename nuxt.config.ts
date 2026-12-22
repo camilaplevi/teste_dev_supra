@@ -1,6 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2026-12-01',
+
+  nitro: {
+    preset: 'bun',
+  },
 
   runtimeConfig: {
     qrApiBaseUrl: 'https://api.qrserver.com/v1/create-qr-code/',
@@ -28,8 +32,4 @@ export default defineNuxtConfig({
       ]
     }
   },
-
-  nitro: {
-    preset: 'node-server'
-  }
 })

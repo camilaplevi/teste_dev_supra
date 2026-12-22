@@ -1,18 +1,26 @@
-# Use Bun official image
-FROM oven/bun:1
-
-# Set working directory
+# ---------- Etapa 1: build ----------
+FROM oven/bun:1.5-slim AS build
 WORKDIR /app
 
-# Copy application code
+# Dependências primeiro: esta camada só é refeita quando o package.json ou o bun.lock mudam.
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --ignore-scripts
+
+# Código e build de produção (gera a pasta .output).
 COPY . .
+RUN bun run build
 
-# Expose port
+# ---------- Etapa 2: produção ----------
+FROM oven/bun:1.5-slim AS production
+WORKDIR /app
+
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3000
+
+# Só o resultado do build entra na imagem final.
+COPY --from=build --chown=bun:bun /app/.output ./.output
+
+USER bun
 EXPOSE 3000
-
-# Set environment variables
-ENV HOST=0.0.0.0
-ENV PORT=3000
-
-# Install dependencies and start the development server
-CMD ["sh", "-c", "bun install && bun run dev"]
+CMD ["bun", ".output/server/index.mjs"]
