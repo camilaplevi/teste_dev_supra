@@ -29,6 +29,7 @@ export const QR_LIMITS = {
   sizeMax: 1000,
   marginMin: 0,
   marginMax: 50,
+  contrastMin: 3,
 } as const
 
 export const QR_MAX_BYTES: Record<QrEcc, number> = { L: 2953, M: 2331, Q: 1663, H: 1273 }
@@ -64,6 +65,20 @@ function asHexColor(value: unknown, fallback: string): string | null {
   return /^[0-9a-f]{6}$/.test(hex) ? hex : null
 }
 
+function luminance(hex: string): number {
+  const channel = (start: number) => {
+    const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4)
+}
+
+export function contrastRatio(colorA: string, colorB: string): number {
+   const a = luminance(colorA)
+   const b = luminance(colorB)
+   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
 function inRange(value: number, min: number, max: number): boolean {
   return Number.isInteger(value) && value >= min && value <= max
 }
@@ -88,7 +103,8 @@ export function validateQrOptions(raw: Record<string, unknown>): ValidationResul
 
   const bgcolor = asHexColor(raw.bgcolor, QR_DEFAULTS.bgcolor)
   if (bgcolor === null) errors.push('Cor de fundo inválida. Use hex, ex.: #ffffff.')
-  else if (bgcolor === color) errors.push('A cor do QR Code e a do fundo precisam ser diferentes.')
+  else if (color !== null && contrastRatio(color, bgcolor) < QR_LIMITS.contrastMin)
+  errors.push('O contraste entre a cor do código e a do fundo é muito baixo. Escolha uma cor mais escura e outra mais clara.')
 
   const ecc = asText(raw.ecc)?.toUpperCase() ?? QR_DEFAULTS.ecc
   if (!isQrEcc(ecc)) errors.push(`Correção de erro inválida. Use: ${QR_ECC_LEVELS.join(', ')}.`)
