@@ -24,6 +24,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      htmlAttrs: { lang: 'pt-BR' },
       title: 'QR Code Studio',
       meta: [
         { charset: 'utf-8' },

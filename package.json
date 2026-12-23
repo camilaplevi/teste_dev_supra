@@ -9,8 +9,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "start": "bun .output/server/index.mjs",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
+    "lint": "nuxt prepare && eslint .",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
