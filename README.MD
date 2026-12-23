@@ -47,6 +47,7 @@ bun run typecheck  # checagem de tipos
 - **Histórico:** os últimos 10 QR Codes, com miniatura, conteúdo, tamanho e formato. É possível reexibir, editar e excluir, com confirmação. Os dados continuam disponíveis após fechar o navegador.
 - **Feedback:** estado de carregamento, mensagens de erro e avisos ao gerar, salvar, carregar e excluir.
 - **Layout responsivo**, do celular ao desktop.
+- **Tema claro e escuro:** segue o sistema e pode ser alternado no cabeçalho.
 
 ## Arquitetura
 
@@ -70,6 +71,7 @@ shared/utils/qrcode.ts  Tipos, limites e validação
 - **Recursos nativos:** o modal usa `<dialog>` e o carrossel usa rolagem com CSS, sem bibliotecas extras.
 - **Desempenho:** miniaturas com carregamento sob demanda e cache de 1 hora nas imagens.
 - **Docker em duas etapas:** a imagem final contém só o resultado do build e roda com um usuário sem privilégios de administrador.
+- **Tema em cookie:** o servidor lê a escolha e já envia a página no tema certo.
 
 ## Integração com o goQR.me
 
