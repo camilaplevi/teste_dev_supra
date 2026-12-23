@@ -45,8 +45,8 @@ bun run typecheck  # checagem de tipos
 - **Templates prontos:** texto livre, URL, Wi-Fi e contato, cada um com seus campos e validações.
 - **Configurações:** tamanho, formato (PNG, SVG, JPEG ou GIF), cor do código, cor de fundo, correção de erro e margem.
 - **Download** da imagem no formato escolhido.
-- **Histórico:** os últimos 10 QR Codes, com miniatura, conteúdo, tamanho e formato. É possível reexibir, editar e excluir, com confirmação. Os dados continuam disponíveis após fechar o navegador.
-- **Feedback:** estado de carregamento, mensagens de erro e avisos ao gerar, salvar, carregar e excluir.
+- **Histórico:** os últimos 10 QR Codes, com miniatura, conteúdo, tamanho e formato. É possível reexibir, editar, excluir e limpar tudo, com confirmação antes de apagar. Os dados continuam disponíveis após fechar o navegador.
+- **Feedback:** estado de carregamento, mensagens de erro e avisos ao gerar, salvar, carregar, excluir e limpar.
 - **Layout responsivo**, do celular ao desktop.
 - **Tema claro e escuro:** segue o sistema e pode ser alternado no cabeçalho.
 
@@ -56,7 +56,7 @@ bun run typecheck  # checagem de tipos
 app/
   pages/index.vue       Página principal
   layouts/default.vue   Cabeçalho comum
-  components/           Formulário, resultado, histórico e modal de exclusão
+  components/           Formulário, resultado, histórico e modais de confirmação
   composables/          Estado e regras: geração, histórico e carrossel
   services/             Chamadas HTTP do navegador para o servidor
   assets/css/main.css   Paleta de cores e estilos globais
@@ -73,7 +73,7 @@ shared/utils/
 - **Histórico no `localStorage`:** são salvas só as configurações, não as imagens. Os dados são validados na leitura, e conteúdo corrompido é ignorado.
 - **Templates separados da tela:** cada template só monta o texto que vai no QR Code, então a API e o restante do fluxo não mudam.
 - **Senha do Wi-Fi protegida:** QR Codes de Wi-Fi não entram no histórico nem no cache, porque a senha faz parte do conteúdo.
-- **Recursos nativos:** o modal usa `<dialog>` e o carrossel usa rolagem com CSS, sem bibliotecas extras.
+- **Recursos nativos:** os modais usam `<dialog>` e o carrossel usa rolagem com CSS, sem bibliotecas extras.
 - **Desempenho:** miniaturas com carregamento sob demanda e cache de 1 hora nas imagens.
 - **Docker em duas etapas:** a imagem final contém só o resultado do build e roda com um usuário sem privilégios de administrador.
 - **Tema em cookie:** o servidor lê a escolha e já envia a página no tema certo.
