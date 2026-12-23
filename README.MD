@@ -62,8 +62,8 @@ app/
   assets/css/main.css   Paleta de cores e estilos globais
 server/api/             Proxy para a API do goQR.me
 shared/utils/
-  qrcode.ts
-  templates.ts          Tipos, limites e validação
+  qrcode.ts             Tipos, limites e validação
+  templates.ts          Tipos, validação e formato de cada template
 ```
 
 ### Decisões técnicas
