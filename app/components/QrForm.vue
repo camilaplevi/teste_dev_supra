@@ -38,6 +38,7 @@ const eccLabels: Record<(typeof QR_ECC_LEVELS)[number], string> = {
         type="number"
         :min="QR_LIMITS.sizeMin"
         :max="QR_LIMITS.sizeMax"
+        required
       >
     </div>
 
@@ -73,6 +74,7 @@ const eccLabels: Record<(typeof QR_ECC_LEVELS)[number], string> = {
         type="number"
         :min="QR_LIMITS.marginMin"
         :max="QR_LIMITS.marginMax"
+        required
       >
     </div>
 
