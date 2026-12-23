@@ -14,6 +14,13 @@ const emit = defineEmits<{
   clear: []
 }>()
 
+const itemToRemove = ref<QrHistoryItem | null>(null)
+
+function confirmRemoval() {
+  if (itemToRemove.value) emit('remove', itemToRemove.value.id)
+  itemToRemove.value = null
+}
+
 const track = ref<HTMLElement | null>(null)
 const { canGoBack, canGoForward, update, goBack, goForward, goToStart } = useCarousel(track)
 
@@ -62,10 +69,12 @@ function thumbnailUrl(options: QrCodeOptions): string {
         </button>
         <div class="actions">
           <button type="button" class="action" :aria-label="'Editar ' + item.options.data" @click="emit('edit', item.options)">Editar</button>
-          <button type="button" class="action action--danger" :aria-label="'Excluir ' + item.options.data" @click="emit('remove', item.id)">Excluir</button>
+          <button type="button" class="action action--danger" :aria-label="'Excluir ' + item.options.data" @click="itemToRemove = item">Excluir</button>
         </div>
       </li>
     </ul>
+
+    <QrDeleteDialog v-if="itemToRemove" :item="itemToRemove" @confirm="confirmRemoval" @cancel="itemToRemove = null" />
   </section>
 </template>
 
