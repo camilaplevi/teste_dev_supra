@@ -42,6 +42,7 @@ bun run typecheck  # checagem de tipos
 ## Funcionalidades
 
 - **Geração:** texto ou URL de até 900 caracteres.
+- **Templates prontos:** texto livre, URL, Wi-Fi e contato, cada um com seus campos e validações.
 - **Configurações:** tamanho, formato (PNG, SVG, JPEG ou GIF), cor do código, cor de fundo, correção de erro e margem.
 - **Download** da imagem no formato escolhido.
 - **Histórico:** os últimos 10 QR Codes, com miniatura, conteúdo, tamanho e formato. É possível reexibir, editar e excluir, com confirmação. Os dados continuam disponíveis após fechar o navegador.
@@ -60,7 +61,9 @@ app/
   services/             Chamadas HTTP do navegador para o servidor
   assets/css/main.css   Paleta de cores e estilos globais
 server/api/             Proxy para a API do goQR.me
-shared/utils/qrcode.ts  Tipos, limites e validação
+shared/utils/
+  qrcode.ts
+  templates.ts          Tipos, limites e validação
 ```
 
 ### Decisões técnicas
@@ -68,6 +71,8 @@ shared/utils/qrcode.ts  Tipos, limites e validação
 - **Validação compartilhada:** as mesmas regras, em `shared/`, rodam no navegador, para resposta imediata, e no servidor, que não confia nos dados recebidos.
 - **Estado em composables:** a aplicação tem uma única página, então `useQrCode` e `useQrHistory` bastam, sem uma store global.
 - **Histórico no `localStorage`:** são salvas só as configurações, não as imagens. Os dados são validados na leitura, e conteúdo corrompido é ignorado.
+- **Templates separados da tela:** cada template só monta o texto que vai no QR Code, então a API e o restante do fluxo não mudam.
+- **Senha do Wi-Fi protegida:** QR Codes de Wi-Fi não entram no histórico nem no cache, porque a senha faz parte do conteúdo.
 - **Recursos nativos:** o modal usa `<dialog>` e o carrossel usa rolagem com CSS, sem bibliotecas extras.
 - **Desempenho:** miniaturas com carregamento sob demanda e cache de 1 hora nas imagens.
 - **Docker em duas etapas:** a imagem final contém só o resultado do build e roda com um usuário sem privilégios de administrador.
