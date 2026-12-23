@@ -55,7 +55,9 @@ export function useQrCode() {
   }
 
   async function showFromHistory(target: QrCodeOptions) {
-    if (await show(target)) notify('QR Code do histórico exibido.')
+    if (!await show(target)) return
+    Object.assign(options, target)
+    notify('QR Code e configurações carregados do histórico.')
   }
 
   function loadIntoForm(target: QrCodeOptions) {
