@@ -31,6 +31,8 @@ export const QR_LIMITS = {
   marginMax: 50,
 } as const
 
+export const QR_MAX_BYTES: Record<QrEcc, number> = { L: 2953, M: 2331, Q: 1663, H: 1273 }
+
 export type ValidationResult =
   | { ok: true; options: QrCodeOptions }
   | { ok: false; errors: string[] }
@@ -90,10 +92,17 @@ export function validateQrOptions(raw: Record<string, unknown>): ValidationResul
 
   const ecc = asText(raw.ecc)?.toUpperCase() ?? QR_DEFAULTS.ecc
   if (!isQrEcc(ecc)) errors.push(`Correção de erro inválida. Use: ${QR_ECC_LEVELS.join(', ')}.`)
+  else if (new TextEncoder().encode(data).length > QR_MAX_BYTES[ecc])
+    errors.push('O conteúdo não cabe com essa correção de erro. Reduza o texto ou escolha um nível menor.')
 
   const margin = asInteger(raw.margin, QR_DEFAULTS.margin)
   if (!inRange(margin, QR_LIMITS.marginMin, QR_LIMITS.marginMax))
     errors.push(`A margem deve ser um inteiro entre ${QR_LIMITS.marginMin} e ${QR_LIMITS.marginMax}.`)
+  else if (inRange(size, QR_LIMITS.sizeMin, QR_LIMITS.sizeMax) && margin * 3 >= size) {
+  const maxMargin = Math.ceil(size / 3) - 1
+  const minSize = margin * 3 + 1
+  errors.push(`Para o tamanho de ${size}px, a margem pode ser de no máximo ${maxMargin}px. Diminua a margem ou use um tamanho de pelo menos ${minSize}px.`)
+}
 
   if (errors.length || !isQrFormat(format) || !isQrEcc(ecc) || color === null || bgcolor === null) {
     return { ok: false, errors }

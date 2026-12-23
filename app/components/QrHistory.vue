@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { QrCodeOptions } from '../../shared/utils/qrcode'
+import { QR_DEFAULTS, type QrCodeOptions } from '#shared/utils/qrcode'
 import type { QrHistoryItem } from '../composables/useQrHistory'
 import { buildQrCodeUrl } from '../services/qrcode.services'
 
@@ -12,7 +12,7 @@ const emit = defineEmits<{
 }>()
 
 function thumbnailUrl(options: QrCodeOptions): string {
-  return buildQrCodeUrl({ ...options, size: 96, format: 'png' })
+  return buildQrCodeUrl({ ...options, size: 96, margin: QR_DEFAULTS.margin, format: 'png' })
 }
 </script>
 
