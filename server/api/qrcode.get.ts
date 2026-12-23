@@ -1,4 +1,5 @@
 import { buildQrApiUrl, validateQrOptions } from '#shared/utils/qrcode'
+import { isWifiContent } from '#shared/utils/templates'
 
 export default defineEventHandler(async (event): Promise<Uint8Array> => {
   const result = validateQrOptions(getQuery(event))
@@ -38,6 +39,7 @@ export default defineEventHandler(async (event): Promise<Uint8Array> => {
   }
 
   setResponseHeader(event, 'content-type', contentType)
-  setResponseHeader(event, 'cache-control', 'public, max-age=3600')
+  // A URL contém a senha do Wi-Fi, então essa resposta não deve ficar em cache.
+  setResponseHeader(event, 'cache-control', isWifiContent(result.options.data) ? 'no-store' : 'public, max-age=3600')
   return new Uint8Array(image)
 })
