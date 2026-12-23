@@ -13,7 +13,6 @@ const createdAt = computed(() => new Date(props.item.createdAt).toLocaleString('
 
 onMounted(() => dialog.value?.showModal())
 
-// Esc e clique fora fecham sem valor de retorno, então contam como cancelamento.
 function onClose() {
   if (dialog.value?.returnValue === 'confirm') emit('confirm')
   else emit('cancel')
@@ -47,7 +46,7 @@ function onClose() {
 
 <style scoped>
 dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text); }
-dialog::backdrop { background: rgb(11 42 66 / 60%); }
+dialog::backdrop { background: var(--color-backdrop); }
 
 form { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
 h2 { margin: 0; color: var(--color-primary); font-size: 1.3125rem; }

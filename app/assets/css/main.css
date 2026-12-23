@@ -1,32 +1,40 @@
+/* light-dark(claro, escuro): o navegador escolhe o valor conforme o color-scheme. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* Superfícies */
-  --color-page: #fffaf4;
-  --color-surface: #ffffff;
-  --color-highlight: #f7e1c6;
+  --color-page: light-dark(#fffaf4, #0a1722);
+  --color-surface: light-dark(#ffffff, #122636);
+  --color-highlight: light-dark(#f7e1c6, #27435a);
   --color-accent-soft: #f7c59f;
+  --color-header: light-dark(#004e89, #0d3352);
+  --color-on-header: #ffffff;
+  --color-backdrop: light-dark(rgb(11 42 66 / 60%), rgb(0 0 0 / 70%));
 
   /* Ações */
   --color-action: #ff6b35;
   --color-action-hover: #ff8557;
-  --color-primary: #004e89;
-  --color-primary-hover: #1a659e;
+  --color-on-action: #0b2a42;
+  --color-primary: light-dark(#004e89, #8ec5f0);
+  --color-primary-hover: light-dark(#1a659e, #b4daf7);
 
   /* Textos e bordas */
-  --color-text: #0b2a42;
-  --color-text-muted: #52667a;
-  --color-on-primary: #ffffff;
-  --color-field-border: #7f6b58;
+  --color-text: light-dark(#0b2a42, #e8eff5);
+  --color-text-muted: light-dark(#52667a, #a9bbca);
+  --color-on-primary: light-dark(#ffffff, #0a1722);
+  --color-field-border: light-dark(#7f6b58, #7f95a8);
 
   /* Erro */
-  --color-danger: #b3261e;
-  --color-danger-soft: #fdecea;
+  --color-danger: light-dark(#b3261e, #ffb4ab);
+  --color-danger-soft: light-dark(#fdecea, #4a1a17);
 
   --radius-control: 10px;
   --radius-card: 16px;
   --control-height: 48px;
 }
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 *,
 *::before,

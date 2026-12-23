@@ -104,7 +104,7 @@ textarea { padding-block: 12px; resize: vertical; }
 .color-control input { flex: none; width: 40px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
 .color-control span { overflow: hidden; text-overflow: ellipsis; color: var(--color-text-muted); font-size: 0.875rem; }
 
-.submit { min-height: 52px; border: 0; border-radius: 12px; background: var(--color-action); font-size: 1.0625rem; font-weight: 700; }
+.submit { min-height: 52px; border: 0; border-radius: 12px; background: var(--color-action); color: var(--color-on-action); font-size: 1.0625rem; font-weight: 700; }
 .submit:hover:not(:disabled) { background: var(--color-action-hover); }
 .submit:disabled { background: var(--color-accent-soft); }
 
