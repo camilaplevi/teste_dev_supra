@@ -31,7 +31,7 @@ function parseHistory(raw: string | null): QrHistoryItem[] {
   return items.slice(0, MAX_ITEMS)
 }
 
-function sameOptions(a: QrCodeOptions, b: QrCodeOptions): boolean {
+export function sameOptions(a: QrCodeOptions, b: QrCodeOptions): boolean {
   return JSON.stringify(a) === JSON.stringify(b)
 }
 
