@@ -9,6 +9,7 @@
           <path d="M17 17h4v4M25 17v8h-8" />
         </svg>
         <span>QR Code Studio</span>
+        <ThemeToggle class="topbar__theme" />
       </div>
     </header>
     <slot />
@@ -16,8 +17,9 @@
 </template>
 
 <style scoped>
-.topbar { background: var(--color-primary); color: var(--color-on-primary); }
-.topbar__content { display: flex; align-items: center; gap: 12px; max-width: 1120px; margin: 0 auto; padding: 16px; font-size: 1.125rem; font-weight: 700; }
-.topbar svg { flex: none; color: var(--color-accent-soft); }
-@media (min-width: 600px) { .topbar__content { padding: 18px 24px; } }
+.topbar { background: var(--color-header); color: var(--color-on-header); }
+.topbar__content { display: flex; align-items: center; gap: 12px; max-width: 1120px; margin: 0 auto; padding: 8px 16px; font-size: 1.125rem; font-weight: 700; }
+.topbar__content > svg { flex: none; color: var(--color-accent-soft); }
+.topbar__theme { margin-left: auto; }
+@media (min-width: 600px) { .topbar__content { padding: 10px 24px; } }
 </style>
