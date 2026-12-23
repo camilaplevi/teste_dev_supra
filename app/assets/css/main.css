@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --color-page: #fffaf4;
+  --color-surface: #ffffff;
+  --color-highlight: #f7e1c6;
+  --color-accent-soft: #f7c59f;
+
+  /* Ações */
+  --color-action: #ff6b35;
+  --color-action-hover: #ff8557;
+  --color-primary: #004e89;
+  --color-primary-hover: #1a659e;
+
+  /* Textos e bordas */
+  --color-text: #0b2a42;
+  --color-text-muted: #52667a;
+  --color-on-primary: #ffffff;
+  --color-field-border: #7f6b58;
+
+  /* Erro */
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdecea;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --control-height: 48px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+:focus-visible { outline: 3px solid var(--color-primary-hover); outline-offset: 2px; }
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-highlight);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+@media (min-width: 600px) { .card { padding: 28px; } }
