@@ -38,11 +38,12 @@ function sameOptions(a: QrCodeOptions, b: QrCodeOptions): boolean {
 export function useQrHistory() {
   const items = useState<QrHistoryItem[]>('qr-history', () => [])
 
-  function save() {
+  function save(): boolean {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items.value))
+      return true
     } catch {
-      // 
+      return false
     }
   }
 
@@ -50,7 +51,7 @@ export function useQrHistory() {
     items.value = parseHistory(localStorage.getItem(STORAGE_KEY))
   })
 
-  function add(options: QrCodeOptions) {
+  function add(options: QrCodeOptions): boolean {
     const others = items.value.filter((item) => !sameOptions(item.options, options))
     const item: QrHistoryItem = {
       id: crypto.randomUUID(),
@@ -58,7 +59,7 @@ export function useQrHistory() {
       createdAt: new Date().toISOString(),
     }
     items.value = [item, ...others].slice(0, MAX_ITEMS)
-    save()
+    return save()
   }
 
   function remove(id: string) {

@@ -9,6 +9,14 @@ export function useQrCode() {
   const shownOptions = ref<QrCodeOptions | null>(null) 
   const errors = ref<string[]>([])
   const loading = ref(false)
+  const notice = ref('')
+  let noticeTimer: ReturnType<typeof setTimeout> | undefined
+
+  function notify(message: string) {
+    notice.value = message
+    clearTimeout(noticeTimer)
+    noticeTimer = setTimeout(() => { notice.value = '' }, 4000)
+  }
 
   function clearImage() {
     if (imageUrl.value) URL.revokeObjectURL(imageUrl.value)
@@ -17,6 +25,7 @@ export function useQrCode() {
   }
 
   async function show(target: QrCodeOptions): Promise<boolean> {
+    if (loading.value) return false
     errors.value = []
     const result = validateQrOptions({ ...target })
     if (!result.ok) {
@@ -40,15 +49,25 @@ export function useQrCode() {
 
   async function generate() {
     const ok = await show(options)
-    if (ok && shownOptions.value) history.add(shownOptions.value)
+    if (!ok || !shownOptions.value) return
+    const saved = history.add(shownOptions.value)
+    notify(saved ? 'QR Code gerado e salvo no histórico.' : 'QR Code gerado, mas não foi possível salvar o histórico.')
+  }
+
+  async function showFromHistory(target: QrCodeOptions) {
+    if (await show(target)) notify('QR Code do histórico exibido.')
   }
 
   function loadIntoForm(target: QrCodeOptions) {
     Object.assign(options, target)
     errors.value = []
+    notify('Configurações carregadas no formulário.')
   }
 
-  onBeforeUnmount(clearImage)
+  onBeforeUnmount(() => {
+    clearTimeout(noticeTimer)
+    clearImage()
+  })
 
-  return { options, imageUrl, shownOptions, errors, loading, generate, show, loadIntoForm, history }
+  return { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, history }
 }
