@@ -64,10 +64,15 @@ export function useQrCode() {
     notify('Configurações carregadas no formulário.')
   }
 
+  function removeFromHistory(id: string) {
+    const saved = history.remove(id)
+    notify(saved ? 'QR Code excluído do histórico.' : 'QR Code excluído, mas não foi possível salvar o histórico.')
+  }
+
   onBeforeUnmount(() => {
     clearTimeout(noticeTimer)
     clearImage()
   })
 
-  return { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, history }
+  return { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, history } = useQrCode()
+const { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history } = useQrCode()
 </script>
 
 <template>
@@ -25,7 +25,7 @@ const { options, imageUrl, shownOptions, errors, loading, notice, generate, show
       :active-options="shownOptions"
       @show="showFromHistory"
       @edit="loadIntoForm"
-      @remove="history.remove"
+      @remove="removeFromHistory"
       @clear="history.clear"
     />
 

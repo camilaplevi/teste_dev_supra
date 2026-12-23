@@ -62,9 +62,9 @@ export function useQrHistory() {
     return save()
   }
 
-  function remove(id: string) {
+  function remove(id: string): boolean {
     items.value = items.value.filter((item) => item.id !== id)
-    save()
+    return save()
   }
 
   function clear() {
