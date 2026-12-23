@@ -29,7 +29,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Generate and customize QR codes with ease' }
+        { name: 'description', content: 'Gere e personalize QR Codes' }
       ]
     }
   },
