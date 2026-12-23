@@ -88,10 +88,15 @@ export function useQrCode() {
     notify(saved ? 'QR Code excluído do histórico.' : 'QR Code excluído, mas não foi possível salvar o histórico.')
   }
 
+  function clearHistory() {
+    const saved = history.clear()
+    notify(saved ? 'Histórico limpo.' : 'Histórico limpo, mas não foi possível salvar a alteração.')
+  }
+
   onBeforeUnmount(() => {
     clearTimeout(noticeTimer)
     clearImage()
   })
 
-  return { content, options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history }
+  return { content, options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, clearHistory, history }
 }

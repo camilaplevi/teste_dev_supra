@@ -22,6 +22,16 @@ function confirmRemoval() {
   itemToRemove.value = null
 }
 
+const isClearing = ref(false)
+const clearMessage = computed(() => props.items.length === 1
+  ? 'O único QR Code do histórico será removido. Essa ação não pode ser desfeita.'
+  : `Os ${props.items.length} QR Codes do histórico serão removidos. Essa ação não pode ser desfeita.`)
+
+function confirmClear() {
+  emit('clear')
+  isClearing.value = false
+}
+
 const track = ref<HTMLElement | null>(null)
 const { canGoBack, canGoForward, update, goBack, goForward, goToStart } = useCarousel(track)
 
@@ -49,7 +59,7 @@ function thumbnailUrl(options: QrCodeOptions): string {
         <p v-else>Os QR Codes gerados aparecerão aqui.</p>
       </div>
       <div v-if="items.length" class="controls">
-        <button type="button" class="action" @click="emit('clear')">Limpar</button>
+        <button type="button" class="action" @click="isClearing = true">Limpar</button>
         <div v-if="canGoBack || canGoForward" class="arrows">
           <button type="button" class="arrow" aria-label="Ver itens anteriores" :disabled="!canGoBack" @click="goBack">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" /></svg>
@@ -76,6 +86,14 @@ function thumbnailUrl(options: QrCodeOptions): string {
     </ul>
 
     <QrDeleteDialog v-if="itemToRemove" :item="itemToRemove" @confirm="confirmRemoval" @cancel="itemToRemove = null" />
+    <ConfirmDialog
+      v-if="isClearing"
+      title="Limpar todo o histórico?"
+      :message="clearMessage"
+      confirm-label="Limpar"
+      @confirm="confirmClear"
+      @cancel="isClearing = false"
+    />
   </section>
 </template>
 

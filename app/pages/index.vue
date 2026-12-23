@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { content, options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history } = useQrCode()
+const { content, options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, clearHistory, history } = useQrCode()
 </script>
 
 <template>
@@ -26,7 +26,7 @@ const { content, options, imageUrl, shownOptions, errors, loading, notice, gener
       @show="showFromHistory"
       @edit="loadIntoForm"
       @remove="removeFromHistory"
-      @clear="history.clear"
+      @clear="clearHistory"
     />
 
     <p role="status" class="notice">{{ notice }}</p>

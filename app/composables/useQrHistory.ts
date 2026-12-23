@@ -67,9 +67,9 @@ export function useQrHistory() {
     return save()
   }
 
-  function clear() {
+  function clear(): boolean {
     items.value = []
-    save()
+    return save()
   }
 
   return { items: readonly(items), add, remove, clear }
