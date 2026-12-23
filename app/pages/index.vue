@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history } = useQrCode()
+const { content, options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history } = useQrCode()
 </script>
 
 <template>
@@ -11,7 +11,7 @@ const { options, imageUrl, shownOptions, errors, loading, notice, generate, show
 
     <div class="workspace">
       <section class="card" aria-label="Configurações do QR Code">
-        <QrForm v-model="options" :loading="loading" @submit="generate" />
+        <QrForm v-model="options" v-model:content="content" :loading="loading" @submit="generate" />
         <ul v-if="errors.length" role="alert" class="errors">
           <li v-for="error in errors" :key="error">{{ error }}</li>
         </ul>

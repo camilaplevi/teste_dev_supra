@@ -67,3 +67,13 @@ button:disabled { cursor: not-allowed; }
 }
 
 @media (min-width: 600px) { .card { padding: 28px; } }
+
+.field { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-width: 0; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-weight: 600; }
+.field small { align-self: flex-end; color: var(--color-text-muted); }
+.field textarea,
+.field select,
+.field input:not([type='color']) { width: 100%; min-height: var(--control-height); padding: 0 12px; border: 1.5px solid var(--color-field-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.field textarea { padding-block: 12px; resize: vertical; }
+::placeholder { color: var(--color-text-muted); opacity: 1; }

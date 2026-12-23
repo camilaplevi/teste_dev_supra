@@ -1,10 +1,12 @@
-import { QR_DEFAULTS, validateQrOptions, type QrCodeOptions } from '#shared/utils/qrcode'
+import { QR_DEFAULTS, validateQrOptions, type QrCodeOptions, type QrStyle } from '#shared/utils/qrcode'
+import { buildContent, createEmptyContent, isWifiContent, parseContent, type QrContent } from '#shared/utils/templates'
 import { fetchQrCode, QrCodeError } from '../services/qrcode.services'
 
 export function useQrCode() {
   const history = useQrHistory()
 
-  const options = reactive<QrCodeOptions>({ data: '', ...QR_DEFAULTS })
+  const content = ref<QrContent>(createEmptyContent())
+  const options = reactive<QrStyle>({ ...QR_DEFAULTS })
   const imageUrl = ref<string | null>(null)
   const shownOptions = ref<QrCodeOptions | null>(null) 
   const errors = ref<string[]>([])
@@ -48,20 +50,35 @@ export function useQrCode() {
   }
 
   async function generate() {
-    const ok = await show(options)
+    if (loading.value) return
+    const result = buildContent(content.value)
+    if (!result.ok) {
+      errors.value = result.errors
+      return
+    }
+    const ok = await show({ ...options, data: result.data })
     if (!ok || !shownOptions.value) return
+    if (isWifiContent(shownOptions.value.data)) {
+      notify('QR Code gerado. Por segurança, ele não fica no histórico.')
+      return
+    }
     const saved = history.add(shownOptions.value)
     notify(saved ? 'QR Code gerado e salvo no histórico.' : 'QR Code gerado, mas não foi possível salvar o histórico.')
   }
 
+  function fillForm({ data, ...style }: QrCodeOptions) {
+    content.value = parseContent(data)
+    Object.assign(options, style)
+  }
+
   async function showFromHistory(target: QrCodeOptions) {
     if (!await show(target)) return
-    Object.assign(options, target)
+    fillForm(target)
     notify('QR Code e configurações carregados do histórico.')
   }
 
   function loadIntoForm(target: QrCodeOptions) {
-    Object.assign(options, target)
+    fillForm(target)
     errors.value = []
     notify('Configurações carregadas no formulário.')
   }
@@ -76,5 +93,5 @@ export function useQrCode() {
     clearImage()
   })
 
-  return { options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history }
+  return { content, options, imageUrl, shownOptions, errors, loading, notice, generate, showFromHistory, loadIntoForm, removeFromHistory, history }
 }

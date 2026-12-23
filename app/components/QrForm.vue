@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { QR_ECC_LEVELS, QR_FORMATS, QR_LIMITS, type QrCodeOptions } from '#shared/utils/qrcode'
+import { QR_ECC_LEVELS, QR_FORMATS, QR_LIMITS, type QrStyle } from '#shared/utils/qrcode'
+import type { QrContent } from '#shared/utils/templates'
 
-const options = defineModel<QrCodeOptions>({ required: true })
+const options = defineModel<QrStyle>({ required: true })
+const content = defineModel<QrContent>('content', { required: true })
 defineProps<{ loading: boolean }>()
 const emit = defineEmits<{ submit: [] }>()
 
@@ -24,11 +26,7 @@ const eccLabels: Record<(typeof QR_ECC_LEVELS)[number], string> = {
 
 <template>
   <form class="qr-form" @submit.prevent="emit('submit')">
-    <div class="field field--full">
-      <label for="qr-data">Texto ou URL</label>
-      <textarea id="qr-data" v-model="options.data" :maxlength="QR_LIMITS.dataMaxLength" rows="3" />
-      <small>{{ options.data.length }}/{{ QR_LIMITS.dataMaxLength }}</small>
-    </div>
+    <QrContentFields v-model="content" />
 
     <div class="field">
       <label for="qr-size">Tamanho (px)</label>
@@ -84,27 +82,17 @@ const eccLabels: Record<(typeof QR_ECC_LEVELS)[number], string> = {
       >
     </div>
 
-    <button class="submit field--full" :disabled="loading">{{ loading ? 'Gerando...' : 'Gerar QR Code' }}</button>
+    <button class="submit" :disabled="loading">{{ loading ? 'Gerando...' : 'Gerar QR Code' }}</button>
   </form>
 </template>
 
 <style scoped>
 .qr-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
-.field { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-width: 0; }
-.field--full { grid-column: 1 / -1; }
-label { font-weight: 600; }
-small { align-self: flex-end; color: var(--color-text-muted); }
-
-textarea,
-select,
-input[type='number'] { width: 100%; min-height: var(--control-height); padding: 0 12px; border: 1.5px solid var(--color-field-border); border-radius: var(--radius-control); background: var(--color-surface); }
-textarea { padding-block: 12px; resize: vertical; }
-
 .color-control { display: flex; align-items: center; gap: 10px; min-height: var(--control-height); padding: 0 8px; border: 1.5px solid var(--color-field-border); border-radius: var(--radius-control); }
 .color-control input { flex: none; width: 40px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
 .color-control span { overflow: hidden; text-overflow: ellipsis; color: var(--color-text-muted); font-size: 0.875rem; }
 
-.submit { min-height: 52px; border: 0; border-radius: 12px; background: var(--color-action); color: var(--color-on-action); font-size: 1.0625rem; font-weight: 700; }
+.submit { grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 12px; background: var(--color-action); color: var(--color-on-action); font-size: 1.0625rem; font-weight: 700; }
 .submit:hover:not(:disabled) { background: var(--color-action-hover); }
 .submit:disabled { background: var(--color-accent-soft); }
 

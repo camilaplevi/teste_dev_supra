@@ -14,7 +14,9 @@ export interface QrCodeOptions {
   margin: number
 }
 
-export const QR_DEFAULTS: Omit<QrCodeOptions, 'data'> = {
+export type QrStyle = Omit<QrCodeOptions, 'data'>
+
+export const QR_DEFAULTS: QrStyle = {
   size: 300,
   format: 'png',
   color: '000000',
