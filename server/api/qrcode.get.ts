@@ -30,7 +30,14 @@ export default defineEventHandler(async (event): Promise<Uint8Array> => {
     throw createError({ statusCode: 502, statusMessage: 'A API de QR Code não retornou uma imagem.' })
   }
 
+   let image: ArrayBuffer
+  try {
+    image = await response.arrayBuffer()
+  } catch {
+    throw createError({ statusCode: 502, statusMessage: 'A conexão com a API de QR Code foi interrompida.' })
+  }
+
   setResponseHeader(event, 'content-type', contentType)
   setResponseHeader(event, 'cache-control', 'public, max-age=3600')
-  return new Uint8Array(await response.arrayBuffer())
+  return new Uint8Array(image)
 })
