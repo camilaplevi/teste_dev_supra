@@ -50,6 +50,14 @@ bun run typecheck  # checagem de tipos
 - **Layout responsivo**, do celular ao desktop.
 - **Tema claro e escuro:** segue o sistema e pode ser alternado no cabeçalho.
 
+### Acessibilidade
+
+- **Contraste do QR Code:** combinações de cores com contraste abaixo de 3:1, calculado pela fórmula da WCAG, são recusadas, porque o código ficaria difícil de ler. A regra vale no formulário e no servidor.
+- **Contraste da interface:** as cores dos textos foram escolhidas para ter pelo menos 4,5:1 nos temas claro e escuro.
+- **Teclado:** os templates, o formulário e os modais podem ser usados sem mouse, com foco visível.
+- **Leitores de tela:** os campos têm rótulos, e os erros e avisos são anunciados.
+- **Movimento reduzido:** as animações respeitam a preferência do sistema.
+
 ## Arquitetura
 
 ```
