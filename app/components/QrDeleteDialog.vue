@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { describeContent } from '#shared/utils/templates'
 import type { QrHistoryItem } from '../composables/useQrHistory'
 import { buildQrCodeUrl } from '../services/qrcode.services'
 
@@ -25,9 +26,9 @@ function onClose() {
       <h2 id="delete-title">Excluir este QR Code?</h2>
       <p>Ele será removido do histórico. Essa ação não pode ser desfeita.</p>
 
-      <img :src="buildQrCodeUrl(item.options)" :alt="`QR Code de: ${item.options.data}`" width="180" height="180">
+      <img :src="buildQrCodeUrl(item.options)" :alt="`QR Code de: ${describeContent(item.options.data)}`" width="180" height="180">
 
-      <strong class="content">{{ item.options.data }}</strong>
+      <strong class="content">{{ describeContent(item.options.data) }}</strong>
       <dl>
         <div><dt>Tamanho</dt><dd>{{ item.options.size }}×{{ item.options.size }} px</dd></div>
         <div><dt>Formato</dt><dd>{{ item.options.format.toUpperCase() }}</dd></div>

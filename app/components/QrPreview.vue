@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { QrCodeOptions } from '#shared/utils/qrcode'
+import { describeContent } from '#shared/utils/templates'
 
 const props = defineProps<{
   imageUrl: string | null
@@ -18,9 +19,9 @@ const fileName = computed(() => `qrcode.${props.options?.format ?? 'png'}`)
     </template>
 
     <figure v-else-if="imageUrl && options">
-      <img :src="imageUrl" :alt="`QR Code de: ${options.data}`" :width="Math.min(options.size, 300)">
+      <img :src="imageUrl" :alt="`QR Code de: ${describeContent(options.data)}`" :width="Math.min(options.size, 300)">
       <figcaption>
-        <strong>{{ options.data }}</strong>
+        <strong>{{ describeContent(options.data) }}</strong>
         <span>{{ options.size }}×{{ options.size }} · {{ options.format.toUpperCase() }}</span>
       </figcaption>
       <a :href="imageUrl" :download="fileName">Baixar</a>

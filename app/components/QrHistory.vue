@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { QR_DEFAULTS, type QrCodeOptions } from '#shared/utils/qrcode'
+import { describeContent } from '#shared/utils/templates'
 import { sameOptions, type QrHistoryItem } from '../composables/useQrHistory'
 import { buildQrCodeUrl } from '../services/qrcode.services'
 
@@ -62,14 +63,14 @@ function thumbnailUrl(options: QrCodeOptions): string {
 
     <ul v-if="items.length" ref="track" @scroll.passive="update">
       <li v-for="item in items" :key="item.id" :class="{ active: isActive(item.options) }">
-        <button type="button" class="item" :title="'Exibir: ' + item.options.data" @click="emit('show', item.options)">
+        <button type="button" class="item" :title="'Exibir: ' + describeContent(item.options.data)" @click="emit('show', item.options)">
           <img :src="thumbnailUrl(item.options)" alt="" width="64" height="64" loading="lazy">
-          <span class="content">{{ item.options.data }}</span>
+          <span class="content">{{ describeContent(item.options.data) }}</span>
           <span class="meta">{{ item.options.size }}px · {{ item.options.format.toUpperCase() }}</span>
         </button>
         <div class="actions">
-          <button type="button" class="action" :aria-label="'Editar ' + item.options.data" @click="emit('edit', item.options)">Editar</button>
-          <button type="button" class="action action--danger" :aria-label="'Excluir ' + item.options.data" @click="itemToRemove = item">Excluir</button>
+          <button type="button" class="action" :aria-label="'Editar ' + describeContent(item.options.data)" @click="emit('edit', item.options)">Editar</button>
+          <button type="button" class="action action--danger" :aria-label="'Excluir ' + describeContent(item.options.data)" @click="itemToRemove = item">Excluir</button>
         </div>
       </li>
     </ul>
